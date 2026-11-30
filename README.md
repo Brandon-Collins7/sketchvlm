@@ -189,6 +189,10 @@ We built three new benchmarks specifically for SketchVLM, all hosted on HuggingF
 | Maze Navigation | Trace a path from start to end through a maze | Sec. 4.1, 5.6 | [loganbolton/sketchvlm-maze-navigation](https://huggingface.co/datasets/loganbolton/sketchvlm-maze-navigation) |
 | Connect the Dots | Draw lines to connect numbered dots in order | Sec. 4.1, 5.2 | [loganbolton/sketchvlm-connect-dots](https://huggingface.co/datasets/loganbolton/sketchvlm-connect-dots) |
 | Ball Drop | Predict the trajectory of a ball through obstacles (PHYRE-based) | Sec. 4.1, 5.7 | [loganbolton/sketchvlm-physics-ball-drop](https://huggingface.co/datasets/loganbolton/sketchvlm-physics-ball-drop) |
+| Drawing Shapes | Draw shapes around target objects in images (COCO-based) | Sec. 4.1, 5.4 | [hungnh1125/sketchvlm-drawing-shapes](https://huggingface.co/datasets/hungnh1125/sketchvlm-drawing-shapes) |
+| CountBench | Count target objects in images | Sec. 4.1, 5.3 | [hungnh1125/sketchvlm-countbench](https://huggingface.co/datasets/hungnh1125/sketchvlm-countbench) |
+| PixMo-Count | Count target objects in images | Sec. 4.1, 5.3 | [hungnh1125/sketchvlm-pixmo-count](https://huggingface.co/datasets/hungnh1125/sketchvlm-pixmo-count) |
+| Part Labeling | Identify and label object parts (PACO and Pascal-Part) | Sec. 4.1, 5.5 | [hungnh1125/sketchvlm-part-labeling](https://huggingface.co/datasets/hungnh1125/sketchvlm-part-labeling) |
 
 ---
 
