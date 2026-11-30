@@ -220,8 +220,8 @@ Output EXACTLY this XML shape:
 
 Rules:
 - Use ONLY text strokes (no curves).
-- Anchor each label at the center of the corresponding part ('xAyB').
-- You MAY style the text labels: <text size="1.8" color="#0057ff"> or <style><font_size>…</font_size><color>…</color></style>
+- Anchor each label at the EXACT AND VERIFIED visual centroid of the corresponding part ('xAyB'), fully inside the part and maximally distant from all visible boundaries (NOT near edges, corners, or joints).
+- You MAY style the text labels: <text size="1.8" color="#0057ff"> 
 - Use one <sN> per label name in the list above.
 - Choose bigger text size for larger objects, smaller for tiny objects. use bigger size for higher resolution images, smaller for lower resolution.
 - Choose readable colors that will contrast well with the object/part that you are labeling and the background.
@@ -271,3 +271,32 @@ MIX_TOOLKIT = """
 """
 sketch_first_prompt = """ """
 gt_example = """ """
+
+SHAPE_PROMPT = """
+Task:
+Draw {shape_type} around all visible objects belonging to: {categories_str}.
+
+Output format (strict):
+<answer>
+<concept>Draw {shape_type} around {categories_str}</concept>
+<strokes>
+<s1>
+    <points>'xA1yB1','xA2yB2',...,'xANyBN'</points>
+    <t_values>0.00,...,1.00</t_values>
+    <id>{shape_token}_around_{{classname}}_1</id>
+</s1>
+<!-- one <sN> per object -->
+</strokes>
+</answer>
+
+Rules:
+- Use only these tags: <answer>, <concept>, <strokes>, <sN>, <points>, <t_values>, <id>.
+- Do NOT output JSON, “box_2d”, “bbox”, Markdown fences, or any text outside <answer>...</answer>.
+- Coordinates are grid tokens: 'x<int>y<int>' (e.g., 'x14y8'), no spaces inside tokens.
+- The number of <t_values> MUST equal the number of <points>, evenly spanning 0.00 to 1.00 (first=0.00, last=1.00).
+- Each <sN> corresponds to one object instance; IDs must include the detected class name (e.g., rect_around_bottle_1).
+- Closed shapes (rectangles/ovals/polygons): repeat the first point at the end.
+- Open shapes (checkmarks/lines): do NOT repeat the first point.
+- If 0 objects are detected, still return the wrapper with an empty <strokes>.
+"""
+
